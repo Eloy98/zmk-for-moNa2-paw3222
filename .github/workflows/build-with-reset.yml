@@ -153,6 +153,11 @@ jobs:
         shell: sh -x {0}
         run: west build -s zmk/app -d "${{ env.build_dir }}" -b "${{ matrix.board }}" ${{ env.extra_west_args }} -- -DZMK_CONFIG=${{ env.base_dir }}/${{ inputs.config_path }} ${{ env.extra_cmake_args }} ${{ matrix.cmake-args }}
 
+      - name: Verify DYA central capabilities
+        if: contains(matrix.snippet, 'studio')
+        continue-on-error: true
+        run: python3 scripts/verify_dya_features.py "${{ env.build_dir }}"
+
       - name: Warn about building from main if build fails
         if: failure() && env.zmk_revision == 'main'
         run: |
