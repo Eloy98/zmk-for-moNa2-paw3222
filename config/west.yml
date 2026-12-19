@@ -84,7 +84,7 @@ manifest:
       revision: df652881be2520bde4f64ab6ca35e4c5708f4f9b  # pin: main as of 2026-12-19
     - name: zmk-rgbled-widget
       remote: caksoylar
-      revision: v0.3
+      revision: main
     - name: zmk-input-processor-keybind
       remote: zettaface
       revision: main
