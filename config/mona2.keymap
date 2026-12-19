@@ -6,6 +6,7 @@
 #include <dt-bindings/zmk/input_transform.h>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <behaviors.dtsi>
+#include <behaviors/runtime-sensor-rotate.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
@@ -88,12 +89,20 @@
             quick-tap-ms = <180>;
         };
 
-        scroll_up_down: mouse_wheel_up_down {
-            compatible = "zmk,behavior-sensor-rotate";
+        rsr_vol: rsr_vol {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
+            tap-ms = <16>;
+            cw-binding = <&kp C_VOLUME_UP>;
+            ccw-binding = <&kp C_VOLUME_DOWN>;
+        };
 
-            tap-ms = <20>;
+        rsr_scroll: rsr_scroll {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <16>;
+            cw-binding = <&msc SCRL_DOWN>;
+            ccw-binding = <&msc SCRL_UP>;
         };
     };
 
@@ -108,7 +117,7 @@
 &kp LCTRL       &kp LALT        &kp LEFT_GUI  &kp TAB           &lt 1 SPACE  &lt 2 SPACE      &kp BACKSPACE  &lt 2 BACKSPACE                                                   &kp RCTRL
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
+            sensor-bindings = <&rsr_vol>;
             display-name = "BASE";
         };
 
@@ -120,7 +129,7 @@
 &trans        &trans        &trans        &trans        &trans   &trans      &kp RIGHT_SHIFT  &kp RIGHT_SHIFT                                &trans
             >;
 
-            sensor-bindings = <&scroll_up_down>;
+            sensor-bindings = <&rsr_scroll>;
             display-name = "NUM";
         };
 
@@ -132,7 +141,7 @@
 &trans    &trans  &trans  &trans  &trans  &trans      &trans  &trans                                           &trans
             >;
 
-            sensor-bindings = <&scroll_up_down>;
+            sensor-bindings = <&rsr_scroll>;
             display-name = "SYM";
         };
 
@@ -144,7 +153,7 @@
 &trans  &trans    &trans    &kp LCTRL  &trans  &trans      &trans  &trans                                &trans
             >;
 
-            sensor-bindings = <&scroll_up_down>;
+            sensor-bindings = <&rsr_scroll>;
             display-name = "MOUSE";
         };
 
@@ -156,7 +165,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                  &trans
             >;
 
-            sensor-bindings = <&scroll_up_down>;
+            sensor-bindings = <&rsr_scroll>;
             display-name = "BT";
         };
 
@@ -168,7 +177,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
 
-            sensor-bindings = <&scroll_up_down>;
+            sensor-bindings = <&rsr_scroll>;
             display-name = "SCROLL";
         };
     };

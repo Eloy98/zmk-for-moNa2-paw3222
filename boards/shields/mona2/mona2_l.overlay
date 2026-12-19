@@ -1,4 +1,6 @@
 #include "mona2.dtsi"
+/* must come after mona2.dtsi (RC macro redefinition) */
+#include <input/processors/runtime-input-processor.dtsi>
 
 &kscan0 {
         col-gpios

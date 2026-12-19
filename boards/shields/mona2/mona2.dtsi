@@ -89,15 +89,14 @@
     trackball_central_listener: trackball_central_listener {
         compatible = "zmk,input-listener";
         status = "disabled";
-        input-processors = <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            <&zip_temp_layer 3 500>;                            //オートマウスレイヤーの選択
+        /* input-processors are set in mona2_r.overlay (runtime input processors) */
     };
 
     left_encoder: encoder_left {
         compatible = "alps,ec11";
         a-gpios = <&xiao_d 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
         b-gpios = <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-        steps = <24>;
+        steps = <96>;
         status = "disabled";
     };
 
@@ -108,7 +107,7 @@
     sensors: sensors {
         compatible = "zmk,keymap-sensors";
         sensors = <&left_encoder &right_encoder>;
-        triggers-per-rotation = <10>;
+        triggers-per-rotation = <24>;
     };
 
 };
