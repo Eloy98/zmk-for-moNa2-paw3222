@@ -1,0 +1,8 @@
+config ZMK_PAW3222_CUSTOM_SETTINGS
+    bool "Runtime PAW3222 settings (CPI, force awake) via custom settings"
+    default y
+    depends on ZMK_CUSTOM_SETTINGS && PAW3222
+    help
+      Registers the PAW3222 trackball sensor's CPI and force-awake options as
+      custom settings so they can be edited at runtime from DYA Studio.
+      Compiles to nothing on a half that has no PAW3222 devicetree node.

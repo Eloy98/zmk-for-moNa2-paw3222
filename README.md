@@ -62,8 +62,12 @@ default layer + OS detection, device info / watchdog / kscan diagnostics, BLE ma
 (mouse/scroll runtime input processors), encoder (runtime sensor rotate).
 
 - Trackball scroll layer: layer 5 (SCROLL), configured via `active-layers` in `mona2_r.overlay`.
-- PAW3222 and RGB-LED drivers are unchanged. **PAW3222 CPI cannot be changed in Studio**: runtime CPI exists only in
-  cormoran's PMW3610 driver; use the mouse processor scale instead.
+- PAW3222 CPI / force-awake are editable at runtime (`src/paw3222_settings.c`, `CONFIG_ZMK_PAW3222_CUSTOM_SETTINGS`).
+  They are registered as custom settings under the subsystem id `cormoran__pmw3610`, so DYA Studio shows them in the
+  Trackball page's "PMW3610 Drivers" card (the label says PMW3610 but it controls the PAW3222). CPI range is 608-4826
+  and is rounded down to a multiple of 38 by the sensor. The `zmk-driver-paw3222` driver itself is unchanged.
+  To link your own web page from Studio's Custom Subsystems list, put its URL in `ZMK_RPC_CUSTOM_SUBSYSTEM_UI_URLS()`
+  in `src/paw3222_settings.c`.
 - The automatic mouse layer (threshold-temp-layer) and prospector status advertisement were removed.
 - After upgrading from the old v0.3 build, flash `settings_reset` once to clear stale settings.
 - Static combos in `mona2.keymap` coexist with runtime combos.
