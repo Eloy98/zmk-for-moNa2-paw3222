@@ -1,39 +1,87 @@
 manifest:
+  version: 1.2
+  defaults:
+    remote: cormoran
+    revision: main
   remotes:
+    - name: cormoran    # <-- DYA Studio (ZMK fork + feature modules)
+      url-base: https://github.com/cormoran
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: cormoran    # <-- DYA Studio (custom ZMK fork + modules)
-      url-base: https://github.com/cormoran
-    - name: sayu-hub
-      url-base: https://github.com/sayu-hub
-    - name: sekigon-gonnoc  # <-- PAW3222
+    - name: sekigon-gonnoc    # <-- PAW3222
       url-base: https://github.com/sekigon-gonnoc
     - name: caksoylar  # <-- RGB LED
       url-base: https://github.com/caksoylar
     - name: zettaface  # <-- Input Processor Keybind
       url-base: https://github.com/zettaface
   projects:
-    # ZMK fork with DYA Studio support
     - name: zmk
       remote: cormoran
-      revision: v0.3-branch+dya
+      revision: main+dya
       import: app/west.yml
-    # DYA Studio modules
+      clone-depth: 1
+    - name: zephyr
+      remote: cormoran
+      revision: v4.1.0+zmk-fixes+nrf-half-duplex-uart
+      clone-depth: 1
+      import:
+        name-blocklist:
+          - ci-tools
+          - hal_altera
+          - hal_cypress
+          - hal_infineon
+          - hal_microchip
+          - hal_nxp
+          - hal_openisa
+          - hal_xtensa
+          - hal_st
+          - hal_ti
+          - loramac-node
+          - mcuboot
+          - mcumgr
+          - net-tools
+          - openthread
+          - edtt
+          - trusted-firmware-m
+          - chre
+    # ---- DYA Studio feature modules ----
     - name: zmk-module-ble-management
-      remote: cormoran
-      revision: 851661c
+      import: true
+    - name: zmk-module-battery-history
     - name: zmk-module-settings-rpc
-      remote: cormoran
-      revision: ad1c995
+      import: true
+    - name: zmk-feature-custom-settings
+      revision: c6a7fef3a3be3d3ace5de9a4b0628c6418cd1f3f
+      import: true
+    - name: zmk-feature-fast-keymap
+      import: true
+    - name: zmk-feature-device-info
+      import: true
+    - name: zmk-feature-watchdog
+    - name: zmk-feature-input-stream
+      import: true
+    - name: zmk-feature-module-physical-layout
+      import: true
+    - name: zmk-feature-default-layer
+      import: true
+      revision: codex/custom-rpc-rewrite
+    - name: zmk-feature-os-detection
+      import: true
+    - name: zmk-feature-runtime-tapdance
+      revision: 3ed2c36ed94b16601eeba2ed39a27cc93e9a53ee
+      import: true
+    - name: zmk-feature-runtime-macro
+      import: true
+    - name: zmk-feature-runtime-combo
+      import: true
+    - name: zmk-feature-kscan-diagnostics
     - name: zmk-module-runtime-input-processor
-      remote: cormoran
-      revision: dbf92f7
     - name: zmk-behavior-runtime-sensor-rotate
-      remote: cormoran
-      revision: 3bbd992
+      revision: feat/custom-settings-storage
+    # ---- unchanged drivers / helpers ----
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
-      revision: main
+      revision: df652881be2520bde4f64ab6ca35e4c5708f4f9b  # pin: main as of 2026-12-19
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: v0.3

@@ -76,3 +76,9 @@
     device = <&trackball_central>;
     input-processors = <&mouse_runtime_input_processor &scroll_runtime_input_processor>;
 };
+
+/* Runtime Tap Dance: available in Studio without replacing any key (central only). */
+#ifndef MONA2_RUNTIME_TAPDANCE_DEFINED
+#define MONA2_RUNTIME_TAPDANCE_DEFINED
+#include <behaviors/runtime_tapdance.dtsi>
+#endif

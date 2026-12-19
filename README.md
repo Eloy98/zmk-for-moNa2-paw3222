@@ -53,9 +53,17 @@ artifacts from the repository's **Actions** page.
 
 ## DYA Studio
 
-This config supports [DYA Studio](https://studio.dya.cormoran.works/) (ZMK fork `cormoran/zmk@v0.3-branch+dya`).
-Flash the right half (`studio-rpc-usb-uart` snippet), connect over USB in Chrome/Edge, and edit keymap, trackball (mouse/scroll runtime input processors), encoder (runtime sensor rotate) and BLE settings. Studio locking is disabled.
+Built on `cormoran/zmk@main+dya` (ZMK 4.1 / Zephyr 4.1, board `xiao_ble//zmk`) with the latest DYA feature modules
+(see `config/west.yml`). Flash the right half (`studio-rpc-usb-uart` snippet), connect over USB in Chrome/Edge at
+https://studio.dya.cormoran.works/ . Studio locking is disabled.
+
+Enabled in Studio: keymap/layers, **combo**, **macro**, **tap dance** (create in Studio, then assign the ID to a key),
+default layer + OS detection, device info / watchdog / kscan diagnostics, BLE management, trackball
+(mouse/scroll runtime input processors), encoder (runtime sensor rotate).
 
 - Trackball scroll layer: layer 5 (SCROLL), configured via `active-layers` in `mona2_r.overlay`.
+- PAW3222 and RGB-LED drivers are unchanged. **PAW3222 CPI cannot be changed in Studio**: runtime CPI exists only in
+  cormoran's PMW3610 driver; use the mouse processor scale instead.
 - The automatic mouse layer (threshold-temp-layer) and prospector status advertisement were removed.
-- Use the `settings_reset` firmware to clear settings saved from Studio.
+- After upgrading from the old v0.3 build, flash `settings_reset` once to clear stale settings.
+- Static combos in `mona2.keymap` coexist with runtime combos.

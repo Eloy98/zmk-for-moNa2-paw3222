@@ -111,3 +111,8 @@
     };
 
 };
+
+/* Zephyr 4.1: NFC pins as GPIO is set in devicetree (P0.09 / P0.10 are used as GPIO) */
+&uicr {
+    nfct-pins-as-gpios;
+};
